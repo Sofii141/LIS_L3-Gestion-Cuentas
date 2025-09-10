@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Personas y Cuentas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <!-- Ícono SVG para el logo -->
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="white">
+                    <path d="M12 2L2 7v2h20V7L12 2zM6 10v9h2v-9H6zm6 0v9h2v-9h-2zm-4 0v9h2v-9H8zm8 0v9h2v-9h-2zM2 20h20v2H2v-2z"/>
+                </svg>
+            </div>
+            <!-- Contenedor para el título y subtítulo -->
+            <div class="titulo-header">
+                <h1>Gestión de Cuentas Bancarias</h1>
+                <p>Pagina de Administracion</p>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+    <!-- FORMULARIOS -->
+    <div class="forms-section">
+        <div class="form-row">
+            <!-- Formulario para Registrar Empresa -->
+            <div class="card">
+                <h2>Registrar Empresa</h2>
+                <form id="formEmpresa">
+                    <input type="text" id="nit" placeholder="NIT de la Empresa" required>
+                    <input type="text" id="nombreEmpresa" placeholder="Nombre de la Empresa" required>
+                    <input type="text" id="direccion" placeholder="Dirección" required>
+                    <button type="submit">Agregar Empresa</button>
+                </form>
+            </div>
+            <!-- Formulario para Registrar Persona -->
+            <div class="card">
+                <h2>Registrar Persona</h2>
+                <form id="formPersona">
+                    <input type="text" id="nombre" placeholder="Nombre" required>
+                    <input type="text" id="apellido" placeholder="Apellido" required>
+                    <select id="empresaSelect" required>
+                        <option value="" disabled selected>Seleccione una empresa</option>
+                    </select>
+                    <button type="submit">Agregar Persona</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Formulario para Registrar Cuenta -->
+        <div class="card">
+            <h2>Registrar Cuenta</h2>
+            <form id="formCuenta">
+                <input type="text" id="numeroCuenta" placeholder="Número de Cuenta" required>
+                <input type="number" id="saldo" placeholder="Saldo inicial" required>
+                <select id="tipo">
+                    <option value="Ahorros">Ahorros</option>
+                    <option value="Corriente">Corriente</option>
+                </select>
+                <select id="personaSelect" required>
+                        <option value="" disabled selected>Seleccione una persona</option>
+                </select>
+                <button type="submit">Agregar Cuenta</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="results-section">
+        <!-- Tabla de Cuentas -->
+        <div class="card">
+            <h2>Cuentas Registradas</h2>
+            <table id="tabla-cuentas">
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Saldo</th>
+                        <th>Tipo</th>
+                        <th>Persona</th>
+                        <th>Empresa</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCuentas"></tbody>
+            </table>
+        </div>
+            <!-- Panel de Estadísticas -->
+        <div class="card">
+            <h2>Estadísticas</h2>
+            <div id="panelEstadisticas">
+                <p><strong>Total Cuentas:</strong> <span id="totalCuentas">0</span></p>
+                <p><strong>Total Cuentas Ahorros:</strong> <span id="totalAhorros">0</span></p>
+                <p><strong>Total Cuentas Corriente:</strong> <span id="totalCorriente">0</span></p>
+                <p><strong>Saldo Total Ahorros:</strong> <span id="saldoAhorros">$0</span></p>
+                <p><strong>Saldo Total Corriente:</strong> <span id="saldoCorriente">$0</span></p>
+                <p><strong>Saldo Promedio General:</strong> <span id="saldoPromedio">$0</span></p>
+            </div>
+        </div>
+    </div>
+</main>
+
+    <!-- SCRIPTS DE LA APLICACIÓN -->
+    <!-- 1. Entidades -->
+    <script src="../capaDeAccesoADatos/entitys/Empresa.js"></script>
+    <script src="../capaDeAccesoADatos/entitys/Persona.js"></script>
+    <script src="../capaDeAccesoADatos/entitys/Cuenta.js"></script>
+    <!-- 2. Repositorios -->
+    <script src="../capaDeAccesoADatos/repositorios/EmpresaRepository.js"></script>
+    <script src="../capaDeAccesoADatos/repositorios/PersonaRepository.js"></script>
+    <script src="../capaDeAccesoADatos/repositorios/CuentaRepository.js"></script>
+    <!-- 3. Fachadas / Servicios -->
+    <script src="../fachadaServices/gestionarEmpresasServices.js"></script>
+    <script src="../fachadaServices/gestionarPersonasServices.js"></script>
+    <script src="../fachadaServices/gestionarCuentasServices.js"></script>
+    <script src="../fachadaServices/gestionarEstadisticasServices.js"></script>
+    <!-- 4. Lógica de la Vista -->
+    <script src="logicaEmpresa.js"></script>
+    <script src="logicaPersona.js"></script>
+    <script src="logicaCuenta.js"></script>
+</body>
+</html>
