@@ -6,9 +6,6 @@ Proyecto académico para el curso de **Laboratorio de Ingeniería del Software I
 Ana Sofia Arango Yanza
 
 ---
-## Link github pages
-
-https://sofii141.github.io/LIS_L3-Gestion-Cuentas/
 
 ## Vista de la Aplicación
 
